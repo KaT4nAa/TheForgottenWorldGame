@@ -1,0 +1,73 @@
+:root{
+  --bg:#0b0d10;
+  --fg:#e8ecef;
+  --dim:#9aa3ab;
+  --accent:#9fd7ff;
+  --danger:#ff5d73;
+  --ok:#65f2a1;
+}
+html,body{height:100%}
+body{
+  margin:0; background:var(--bg); color:var(--fg);
+  font:16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial;
+  display:flex; align-items:center; justify-content:center; overflow:hidden;
+}
+.app{ width:min(900px, 94vw); height:min(680px, 92vh); display:grid; grid-template-rows:auto 1fr auto; gap:12px; padding:18px; box-sizing:border-box; }
+.frame{ border:1px solid #1c2229; border-radius:16px; padding:18px; background:linear-gradient(180deg,#0d1014,#0a0c10 50%, #090b0e); box-shadow:0 0 0 1px #0f1318 inset, 0 20px 60px rgba(0,0,0,.4) inset; }
+header{ display:flex; align-items:center; justify-content:space-between; gap:16px; }
+header h1{ font-size:18px; letter-spacing:.08em; margin:0; color:var(--accent); text-transform:uppercase; }
+header .stat{ font-variant-numeric:tabular-nums; color:var(--dim); }
+.log{ overflow:auto; height:100%; scrollbar-gutter:stable both-edges; }
+.log p{ margin:.25em 0; opacity:.0; transform:translateY(6px); animation:fadeIn .5s ease forwards; }
+.log p.dim{ color:var(--dim); }
+.log p.good{ color:var(--ok); }
+.log p.bad{ color:var(--danger); }
+.log .choice{ display:flex; flex-wrap:wrap; gap:8px; margin-top:.6em; }
+@keyframes fadeIn{ to{ opacity:1; transform:none; } }
+@keyframes glow{ 0%{text-shadow:0 0 0 rgba(159,215,255,0)} 100%{text-shadow:0 0 12px rgba(159,215,255,.35)} }
+button{ appearance:none; border:1px solid #20262e; background:#0f1318; color:var(--fg); padding:8px 12px; border-radius:10px; cursor:pointer; font-weight:600; letter-spacing:.02em; transition:transform .05s ease, background .2s ease, border-color .2s ease; }
+button:hover{ background:#121821; border-color:#2a333e; }
+button:active{ transform:translateY(1px) scale(0.99); }
+button.primary{ border-color:#223241; background:#0d141b; color:var(--accent); animation:glow 1.8s ease-in-out infinite alternate; }
+button.danger{ color:var(--danger); border-color:#402229; }
+button.small{ font-size:.9em; padding:6px 10px; }
+footer{ display:flex; align-items:center; justify-content:space-between; gap:12px; color:var(--dim); }
+footer .left, footer .right{ display:flex; gap:8px; align-items:center }
+a{ color:var(--accent); text-decoration:none; border-bottom:1px dashed #223241 }
+.overlay{ position:fixed; inset:0; display:grid; place-items:center; background:radial-gradient(1200px 700px at 50% 50%, rgba(15,19,24,.92), rgba(10,12,16,.98) 60%, rgba(10,12,16,1) 100%); transition:opacity .4s ease; }
+.overlay.hidden{ opacity:0; pointer-events:none }
+.title{ text-align:center; max-width:min(720px, 90vw); padding:32px; border-radius:20px; border:1px solid #1e2430; background:#0a0e13; box-shadow:0 20px 80px rgba(0,0,0,.5) }
+.title h2{ margin:0 0 6px; font-size:28px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent) }
+.title p{ margin:.25em 0; color:var(--dim) }
+.title .actions{ margin-top:16px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap }
+.pill{ display:inline-block; padding:2px 8px; border:1px solid #23303a; border-radius:999px; color:#9fb3c3; font-size:.85em; }
+.sr-only{ position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); border:0; }
+/* Progress bar */
+.progress-outer{
+  width: 240px;
+  height: 10px;
+  border-radius: 999px;
+  background: linear-gradient(90deg,#071018 0%, #0d1115 100%);
+  border:1px solid rgba(255,255,255,0.03);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.02);
+  overflow:hidden;
+}
+.progress-inner{
+  height:100%;
+  width:0%;
+  border-radius:999px;
+  background: linear-gradient(90deg, rgba(159,215,255,0.9), rgba(101,242,161,0.85));
+  transition: width 400ms ease;
+}
+
+/* Achievements list */
+#achList .ach {
+  padding:8px 10px;
+  border-radius:10px;
+  margin-bottom:8px;
+  border:1px solid #162028;
+  background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(0,0,0,0.02));
+}
+#achList .ach.locked { opacity:0.45; filter:grayscale(.6); }
+#achList .ach .title { font-weight:700; color:var(--accent); }
+#achList .ach .desc { color:var(--dim); font-size:0.95em; margin-top:4px; }

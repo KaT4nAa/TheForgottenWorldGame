@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>The Forgotten World — Histoire</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="frame" aria-live="polite">
+      <div style="display:flex;flex-direction:column;gap:6px;width:100%;">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <!-- Le titre dynamique : la pill est mise à jour par ui.js -->
+          <h1>The Forgotten World <span class="pill">Prologue · Histoire</span></h1>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div id="progressWrap" aria-hidden="false" style="min-width:160px;">
+              <div id="progressBar" class="progress-outer" title="Progression du mode Histoire">
+                <div id="progressInner" class="progress-inner" style="width:0%"></div>
+              </div>
+              <div id="progressPct" class="dim" style="font-size:0.85em;text-align:right;margin-top:2px">0%</div>
+            </div>
+            <button id="btnAchievements" class="small" title="Voir les succès">Succès</button>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <div class="stat" id="statline">Feu : 0% · Humeur : neutre · Jour 0</div>
+          <div class="dim" id="version">v0.1.0</div>
+        </div>
+      </div>
+    </header>
+
+    <main class="frame log" id="log" role="log" aria-live="polite"></main>
+
+    <footer class="frame">
+      <div class="left">
+        <button class="small" id="btnSave">Sauver</button>
+        <button class="small" id="btnLoad">Charger</button>
+        <button class="small danger" id="btnReset" title="Efface la sauvegarde">Réinitialiser</button>
+      </div>
+      <div class="right">
+        <span class="dim">MVP Histoire — The Forgotten World</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Overlay title -->
+  <div class="overlay" id="overlay" aria-modal="true" role="dialog" aria-labelledby="tTitle">
+    <div class="title">
+      <h2 id="tTitle">The Forgotten World</h2>
+      <p id="subtitle">Découvrez les fragments d'un monde oublié.</p>
+      <div class="actions">
+        <button id="startPrologue" class="primary">Prologue</button>
+        <button id="startAct1" disabled>Acte I (verrouillé)</button>
+        <button id="startAct2" disabled>Acte II (verrouillé)</button>
+        <button id="startEpilogue" disabled>Épilogue (verrouillé)</button>
+      </div>
+      <p class="dim">Astuce : tout est sauvegardé automatiquement après chaque action.</p>
+    </div>
+  </div>
+
+  <!-- Achievements modal -->
+  <div id="achModal" class="overlay hidden" aria-hidden="true" role="dialog" aria-labelledby="achTitle">
+    <div class="title" style="max-width:680px;">
+      <h2 id="achTitle">Succès</h2>
+      <p class="dim">Les succès débloqués apparaîtront ici. Ils contribuent à la progression globale.</p>
+      <div id="achList" style="text-align:left; margin-top:12px; max-height:340px; overflow:auto"></div>
+      <div style="display:flex;justify-content:center;margin-top:14px;">
+        <button id="closeAch" class="small">Fermer</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
