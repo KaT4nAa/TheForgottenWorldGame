@@ -1,12 +1,72 @@
+  <!-- Options modal -->
+  <div id="optionsModal" class="overlay hidden" aria-hidden="true" role="dialog" aria-labelledby="optionsTitle">
+    <div class="title" style="max-width:520px;">
+      <h2 id="optionsTitle">Options</h2>
+      <form id="optionsForm" style="display:flex;flex-direction:column;gap:22px;">
+        <div>
+          <label for="volume">Volume général</label><br>
+          <input type="range" id="volume" name="volume" min="0" max="1" step="0.01" value="0.8" style="width:180px;">
+        </div>
+        <div>
+          <label for="textSize">Taille du texte</label><br>
+          <select id="textSize" name="textSize">
+            <option value="medium">Normal</option>
+            <option value="large">Grand</option>
+            <option value="small">Petit</option>
+          </select>
+        </div>
+        <div>
+          <label for="theme">Thème</label><br>
+          <select id="theme" name="theme">
+            <option value="auto">Auto</option>
+            <option value="dark">Sombre</option>
+            <option value="light">Clair</option>
+          </select>
+        </div>
+        <div>
+          <label><input type="checkbox" id="dyslexicFont" name="dyslexicFont"> Police dyslexique</label>
+        </div>
+        <div>
+          <label><input type="checkbox" id="accessibility" name="accessibility"> Contraste renforcé</label>
+        </div>
+        <div>
+          <label><input type="checkbox" id="bgAnim" name="bgAnim"> Fond animé</label>
+        </div>
+        <div>
+          <label><input type="checkbox" id="colorBlind" name="colorBlind"> Mode daltonien</label>
+        </div>
+        <div>
+          <label><input type="checkbox" id="noAnim" name="noAnim"> Désactiver les animations</label>
+        </div>
+        <div>
+          <label for="textSpeed">Vitesse du texte</label><br>
+          <select id="textSpeed" name="textSpeed">
+            <option value="normal">Normale</option>
+            <option value="fast">Rapide</option>
+            <option value="slow">Lente</option>
+          </select>
+        </div>
+        <div>
+          <label><input type="checkbox" id="sansSerif" name="sansSerif"> Police sans-serif</label>
+        </div>
+        <div style="display:flex;justify-content:center;gap:18px;margin-top:10px;">
+          <button id="resetOptionsBtn" class="menu-btn-new danger" type="button">Réinitialiser</button>
+          <button id="optionsCloseBtn" class="menu-btn-new menu-btn-glass" type="button">Fermer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
 <!doctype html>
 <html lang="fr">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>The Forgotten World — Histoire</title>
+  <title>The Forgotten World</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+
   <div class="app">
     <header class="frame" aria-live="polite">
       <div style="display:flex;flex-direction:column;gap:6px;width:100%;">
@@ -21,6 +81,7 @@
               <div id="progressPct" class="dim" style="font-size:0.85em;text-align:right;margin-top:2px">0%</div>
             </div>
             <button id="btnAchievements" class="small" title="Voir les succès">Succès</button>
+            <button id="btnFullscreen" class="small" title="Plein écran" aria-label="Plein écran">⛶</button>
           </div>
         </div>
         <div style="display:flex;align-items:center;justify-content:space-between;">
@@ -46,17 +107,36 @@
 
   <!-- Overlay title -->
   <div class="overlay" id="overlay" aria-modal="true" role="dialog" aria-labelledby="tTitle">
-    <div class="title">
-      <h2 id="tTitle">The Forgotten World</h2>
-      <p id="subtitle">Découvrez les fragments d'un monde oublié.</p>
-      <div class="actions">
-        <button id="startPrologue" class="primary">Prologue</button>
-        <button id="startAct1" disabled>Acte I (verrouillé)</button>
-        <button id="startAct2" disabled>Acte II (verrouillé)</button>
-        <button id="startEpilogue" disabled>Épilogue (verrouillé)</button>
+  <canvas id="menuBgAnim" class="menu-bg-anim"></canvas>
+  <div class="main-menu-new">
+        <div class="menu-header">
+          <h1 class="game-title">THE FORGOTTEN WORLD</h1>
+          <div class="menu-subtitle">Un récit interactif</div>
+        </div>
+        <div class="menu-content">
+          <div class="menu-list">
+            <button class="menu-btn-new" data-action="prologue">
+              <span class="icon">🜂</span>
+              <span class="label">Commencer</span>
+            </button>
+            <button class="menu-btn-new" data-action="load">
+              <span class="icon">⭮</span>
+              <span class="label">Charger</span>
+            </button>
+            <button class="menu-btn-new" id="optionsBtn" data-action="settings">
+              <span class="icon">⚙</span>
+              <span class="label">Options</span>
+            </button>
+            <button class="menu-btn-new" data-action="credits">
+              <span class="icon">✦</span>
+              <span class="label">Crédits</span>
+            </button>
+          </div>
+        </div>
+        <div class="menu-footer">
+          <button id="btnFullscreenMenu" class="menu-btn-new menu-btn-glass glow-anim" data-action="fullscreen">⛶ Plein écran</button>
+        </div>
       </div>
-      <p class="dim">Astuce : tout est sauvegardé automatiquement après chaque action.</p>
-    </div>
   </div>
 
   <!-- Achievements modal -->
@@ -71,6 +151,15 @@
     </div>
   </div>
 
+  <!-- Overlay d'intro (fond noir, textes animés) -->
+  <div id="introOverlay" class="intro-overlay hidden">
+    <div class="intro-texts">
+      <div class="intro-text" id="introText1">L'âme est la lumière qui éclaire l'obscurité intérieure.</div>
+      <div class="intro-text" id="introText2">Elle voyage, se transforme, mais ne s'éteint jamais.</div>
+      <div class="intro-text" id="introText3">Dans chaque commencement, l'âme cherche sa vérité.</div>
+  <button id="btnSkipIntro" class="menu-btn-new menu-btn-glass">PASSER L'INTRO</button>
+    </div>
+  </div>
   <script type="module" src="js/main.js"></script>
 </body>
 </html>
